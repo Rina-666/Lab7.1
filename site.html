@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Лабораторная работа</title>
+</head>
+<body>
+    //задание 1
+    <script>
+        function sumThree(a, b, c) {
+            return a + b + c;
+        }
+          console.log("Тест 1:")
+        console.log(sumThree(2, 3, 5)); 
+        console.log(sumThree(1, 2, 3)); 
+console.log(sumThree(-5, 10, 0.5));  
+    </script>
+//задание 2
+    <script>
+       function lastChar(str) {
+  return str[str.length - 1];
+}
+console.log("Тест 2:")
+       console.log("lastChar('Арина'):", lastChar("Арина"));
+console.log("lastChar('Аня'):", lastChar("Аня"));
+    </script>
+//задание 3
+       <script>
+       function isTrue(value) {
+  return value === true;
+}
+console.log("Тест 3:")
+       console.log(isTrue(true));          
+console.log(isTrue(false));         
+console.log(isTrue(1));             
+    </script>
+    //задание 4
+    <script>
+    function isEqual(obj1, obj2) {
+        if (typeof obj1 !== 'object' || obj1 === null ||
+            typeof obj2 !== 'object' || obj2 === null) {
+            return false;
+        }
+
+        const keys1 = Object.keys(obj1);
+        const keys2 = Object.keys(obj2);
+
+        if (keys1.length !== keys2.length) {
+            return false;
+        }
+
+        for (let key of keys1) {
+
+            if (!keys2.includes(key)) {
+                return false;
+            }
+            
+            const val1 = obj1[key];
+            const val2 = obj2[key];
+            
+            if (typeof val1 === 'object' && val1 !== null &&
+                typeof val2 === 'object' && val2 !== null) {
+               
+                if (!isEqual(val1, val2)) {
+                    return false;
+                }
+            } else {
+               
+                if (val1 !== val2) {
+                    return false;
+                }
+            }
+        }
+        
+        
+        return true;
+    }
+console.log("Тест 4:")
+    const objA = { name: "Миша", age: 30, city: "Минск" };
+    const objB = { name: "Миша", age: 30, city: "Минск" };
+    const objC = { name: "Миша", age: 30, city: "Гродно" };
+    const objD = { name: "Тоша", age: 30 };
+    console.log("objA и objB:", isEqual(objA, objB)); 
+    console.log("objA и objC:", isEqual(objA, objC)); 
+    console.log("objA и objD:", isEqual(objA, objD)); 
+</script>
+
+ //задание 5
+ <script>
+    function contains(array, element) {
+        for (let i = 0; i < array.length; i++) {
+            if (array[i] === element) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    console.log("Тест 5:");
+    const num = [1, 2, 3, 4, 5];
+    console.log("Массив:", num);
+    console.log("Содержит 3?", contains(num, 3));      
+    console.log("Содержит 7?", contains(num, 7));      
+</script>
+ //задание 6
+<script>
+    function toUpperCase(array) {
+        const result = [];
+        array.forEach(function(item) {
+            if (typeof item === 'string') {
+                result.push(item.toUpperCase());
+            } else {
+                result.push(item);
+            }
+        });
+        
+        console.log("Преобразованные строки:");
+        result.forEach(function(item) {
+            console.log(item);
+        });
+        
+        return result;
+    }
+    
+    console.log("Тест 6:");  
+    const russian = ["привет", "Люблю Полину", "Люблю Аню"];
+    console.log("Исходный массив:", russian);
+    const result = toUpperCase(russian);
+    console.log("Новый массив:", result);
+</script>
+
+     //задание 7
+
+<script>
+    function numbersToStrings(array) {
+        return array.map(function(item) {
+            if (typeof item === 'number') {
+                return String(item);
+            }
+            return item;
+        });
+    }
+    console.log("Тест 7:");
+    const numbers = [1, 2, 3, 4, 5];
+    console.log("Исходный массив:", numbers);
+    const result1 = numbersToStrings(numbers);
+    console.log("Результат:", result1);
+</script>
+</script>
+</body>
+</html>
